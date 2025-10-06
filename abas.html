@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Atendimento - Abas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 1000px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    /* Estilos para as abas principais */
+    .tabs {
+      display: flex;
+      background-color: #0077ff;
+      border-bottom: 3px solid #005bb5;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      background-color: #0077ff;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .tab:hover {
+      background-color: #005bb5;
+    }
+
+    .tab.active {
+      background-color: #005bb5;
+      color: #fff;
+      border-bottom: 3px solid #fff;
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+      background-color: #fff;
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    .tab-content.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Estilos para os formulários */
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    input, select {
+      background-color: #fafafa;
+    }
+
+    button {
+      background-color: #0077ff;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      border: none;
+      margin-top: 1.5rem;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #005bb5;
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .form-section {
+      margin-bottom: 2rem;
+    }
+
+    /* Acomodações extras para elementos e alinhamento */
+    .form-section input, .form-section select, .form-section button {
+      margin-bottom: 1rem;
+    }
+
+    .form-section textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Abas principais -->
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="consulta" id="tab-consulta">Consulta</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="exame" id="tab-exame">Exame</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="ambulancia" id="tab-ambulancia">Ambulância</button>
+    </div>
+
+    <!-- Conteúdo das abas principais -->
+    <section id="consulta" class="tab-content active" role="tabpanel" aria-labelledby="tab-consulta">
+      <h2>Agendamento de Consulta</h2>
+      <form id="consulta-form" class="form-section">
+        <label for="especialidade">Especialidade</label>
+        <select id="especialidade" name="especialidade" required>
+          <option value="" disabled selected>Selecione a especialidade</option>
+          <option value="clinica-geral">Clínica Geral</option>
+          <option value="pediatria">Pediatria</option>
+          <option value="ginecologia">Ginecologia</option>
+          <option value="dermatologia">Dermatologia</option>
+          <option value="cardiologia">Cardiologia</option>
+        </select>
+
+        <label for="data-consulta">Data da Consulta</label>
+        <input type="date" id="data-consulta" name="dataConsulta" required />
+
+        <label for="hora-consulta">Hora da Consulta</label>
+        <input type="time" id="hora-consulta" name="horaConsulta" required />
+
+        <label for="hospital">Hospital Ideal</label>
+        <input type="text" id="hospital" name="hospital" placeholder="Hospital próximo à sua localização" disabled />
+
+        <button type="submit">Agendar Consulta</button>
+      </form>
+    </section>
+
+    <section id="exame" class="tab-content" role="tabpanel" aria-labelledby="tab-exame">
+      <h2>Agendamento de Exame</h2>
+      <form id="exame-form" class="form-section">
+        <label for="num-autenticacao">Número de Autenticação</label>
+        <input type="text" id="num-autenticacao" name="numAutenticacao" required />
+
+        <label for="tipo-exame">Tipo de Exame</label>
+        <select id="tipo-exame" name="tipoExame" required>
+          <option value="" disabled selected>Selecione o tipo de exame</option>
+          <option value="exame-de-sangue">Exame de Sangue</option>
+          <option value="raio-x">Raio-X</option>
+          <option value="ultrassom">Ultrassom</option>
+        </select>
+
+        <label for="data-exame">Data do Exame</label>
+        <input type="date" id="data-exame" name="dataExame" required />
+
+        <label for="local-exame">Local do Exame</label>
+        <input type="text" id="local-exame" name="localExame" placeholder="Local do exame de acordo com sua localização" disabled />
+
+        <button type="submit">Agendar Exame</button>
+      </form>
+    </section>
+
+   <section id="ambulancia" class="tab-content" role="tabpanel" aria-labelledby="tab-ambulancia">
+  <h2>Solicitar Ambulância</h2>
+  <form id="ambulancia-form" class="form-section">
+    <label for="descricao">Descrição do Incidente</label>
+   <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva o que aconteceu..."></textarea>
+
+
+    <div id="resultado" style="margin-top: 1rem; font-weight: bold;"></div>
+
+    <button type="submit">Chamar Ambulância</button>
+  </form>
+</section>
+
+<script>
+  // Lógica para alternar entre as abas principais
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Remover o estado "ativo" das abas e conteúdos
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      contents.forEach(c => c.classList.remove('active'));
+
+      // Adicionar o estado "ativo" à aba clicada e seu conteúdo
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    });
+  });
+</script>
+
+
+
+<script>
+  document.getElementById("descricao").addEventListener("input", function () {
+    const texto = this.value.toLowerCase();
+    let gravidade = 1;
+    let orientacao = "Mantenha a calma e aguarde socorro.";
+
+    // Regras básicas de palavras-chave
+    if (texto.includes("dor no peito") || texto.includes("infarto") || texto.includes("dificuldade para respirar")) {
+      gravidade = 9;
+      orientacao = "Deite a pessoa, mantenha-a calma e não ofereça alimentos ou bebidas.";
+    } 
+    else if (texto.includes("queda") || texto.includes("fratura") || texto.includes("sangramento")) {
+      gravidade = 8;
+      orientacao = "Tente estancar o sangramento com pano limpo e mantenha a pessoa imóvel.";
+    } 
+    else if (texto.includes("desmaio") || texto.includes("inconsciente") || texto.includes("perda de visão")) {
+      gravidade = 10;
+      orientacao = "Mantenha a calma, fique sentado ou deitado, aguarde o socorro imediato";
+    } 
+    else if (texto.includes("febre") || texto.includes("dor leve")) {
+      gravidade = 3;
+      orientacao = "Ofereça água, mantenha repouso e observe a evolução.";
+    }
+
+else if (texto.includes("alergia") || texto.includes("inchaço") || texto.includes("urticária")) {
+  gravidade = 7;
+  orientacao = "Afaste a causa da alergia e mantenha a pessoa confortável. Se houver dificuldade para respirar, mantenha as vias aéreas livres.";
+}
+else if (texto.includes("acidente") || texto.includes("queimadura")) {
+  gravidade = 8;
+  orientacao = "Resfrie a queimadura com água corrente (não gelada) e não aplique pomadas.";
+}
+else if (texto.includes("convulsão") || texto.includes("ataque epilético")) {
+  gravidade = 9;
+  orientacao = "Afaste objetos perigosos, não contenha a pessoa e mantenha-a de lado após a crise.";
+}
+
+
+
+
+    document.getElementById("resultado").innerHTML = 
+      `🚨 Gravidade estimada: ${gravidade}/10<br>ℹ️ Orientação: ${orientacao}`;
+  });
+
+  // Evita envio real e só mostra alerta
+  document.getElementById("ambulancia-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Ambulância solicitada!");
+  });
+
+</script>
